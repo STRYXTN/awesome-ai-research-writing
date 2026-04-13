@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Awesome AI Research Writing</title>
+  <meta name="description" content="来自顶尖研究机构的 AI 论文写作 Prompt 模板库与 Agent Skills 集合">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
+  <style>
+    :root {
+      --theme-color: #4e6ef2;
+    }
+    .sidebar-toggle { color: var(--theme-color); }
+    .markdown-section code { background: #f8f8f8; }
+  </style>
+</head>
+<body>
+  <div id="app">Loading...</div>
+  <script>
+    window.$docsify = {
+      name: 'Awesome AI Research Writing',
+      repo: 'https://github.com/STRYXTN/awesome-ai-research-writing',
+      loadSidebar: false,
+      loadNavbar: false,
+      coverpage: false,
+      onlyCover: false,
+      maxLevel: 4,
+      subMaxLevel: 3,
+      homepage: 'README.md',
+      auto2top: true,
+      search: {
+        maxAge: 86400000,
+        paths: 'auto',
+        placeholder: '搜索...',
+        noData: '没有找到结果',
+        depth: 3
+      },
+      copyCode: {
+        buttonText: '复制',
+        errorText: '错误',
+        successText: '已复制'
+      },
+      plugins: []
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-copy-code@2/dist/docsify-copy-code.min.js"></script>
+</body>
+</html>
