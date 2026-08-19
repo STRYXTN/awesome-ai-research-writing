@@ -810,6 +810,9 @@ npx openskills install zechenzhangAGI/AI-research-SKILLs
 
 # Anthropic 官方 skills
 npx openskills install anthropics/skills
+
+# 多来源检索与证据验证：sandbaseai/sandbase-skills
+npx openskills install sandbaseai/sandbase-skills
 ```
 
 执行后 OpenSkills 会弹出交互式选择（勾选需要的 Skill 即可，默认全部安装）
@@ -832,6 +835,7 @@ Skills 安装到 `.claude/skills/` 后，Cursor 启动时会自动发现并提�
 | Skill 名称 | 来源 | 功能简述 |
 |------------|------|----------|
 | **20-ml-paper-writing** | [zechenzhangAGI/AI-research-SKILLs](https://github.com/zechenzhangAGI/AI-research-SKILLs) | 面向 NeurIPS / ICML / ICLR / ACL / AAAI / COLM 的完整论文写作：从 repo 起稿、LaTeX 模板、引用验证、审稿人视角、会议 checklist、格式迁移；内含 booktabs 表格规范与图规范（矢量图、caption、色盲友好等）。 |
+| **multi-source-search** | [sandbaseai/sandbase-skills](https://github.com/sandbaseai/sandbase-skills/tree/main/research/multi-source-search) | 面向事实核查与文献调研的多来源检索流程：优先原始资料，识别转载与同源内容，显式记录来源冲突，并输出带置信度的 claim-to-source 证据账本；附离线校验脚本，可在写入论文前检查来源覆盖与字段完整性。 |
 | **humanizer** | [blader/humanizer](https://github.com/blader/humanizer) | 识别并去除 AI 写作痕迹，使文本更自然、像人写。基于 Wikipedia「Signs of AI writing」：过度强调意义、促销腔、空洞 -ing 分析、模糊归因、破折号滥用、三点式堆砌、AI 高频词、否定式平行等；同时注入「人味」：有观点、节奏变化、承认不确定性、适当用「我」。适合润色后终稿或投稿前语言风格检查。 |
 | **docx** | [anthropics/skills](https://github.com/anthropics/skills) | 对 .docx 进行创建、编辑、分析。支持：用 pandoc 转 Markdown 读正文；用 Document 库/OOXML 编辑已有文档；Redlining 流程做带修订痕迹的审稿式修改。**论文场景**：给定期刊/会议的 Word 投稿模板，在模板中替换标题、作者、摘要、正文等占位内容，生成符合格式的投稿稿；也可对他人文档做修订建议（tracked changes）。 |
 | **doc-coauthoring** | [anthropics/skills](https://github.com/anthropics/skills) | 分阶段文档协作：收集上下文与澄清问题 → 按节头脑风暴→起草→精修 → 读者测试查盲点。适用于论文单节或整篇的结构化迭代。 |
@@ -844,6 +848,7 @@ Skills 安装到 `.claude/skills/` 后，Cursor 启动时会自动发现并提�
 | 从零写一篇论文 | 20-ml-paper-writing | 研究 repo 路径或关键文件（README、results、笔记）+ 目标会议 | 「用这个 repo 帮我写一篇投 NeurIPS 的论文」「根据 results/ 里的实验，起草一篇 ICML 的稿子」 | 一句式贡献确认后，按 Abstract→Introduction→Methods→Experiments→Related Work→Limitations 的完整初稿 |
 | 用会议模板开新稿 | 20-ml-paper-writing | 目标会议 + 论文目录存放路径 | 「帮我用 ICLR 2026 模板新建一篇论文」「用 NeurIPS 2025 模板，项目放在当前目录」 | 拷贝完整模板目录并写好标题、作者占位、章节骨架 |
 | 加引用 / 写 Related Work | 20-ml-paper-writing | 要引用的主题或关键词（如「RLHF 对齐」），或希望被引用的表述 | 「帮我找并引用 2023 年后 RLHF 的几篇代表作」「Related Work 里需要 cite Vaswani 的 attention，帮我查准并给 BibTeX」 | 经检索/API 核实的 BibTeX；无法核实的标为 [CITATION NEEDED] 或 placeholder，需用户自行核对 |
+| 多来源事实核查 / 构建证据账本 | multi-source-search | 待核查的研究结论、关键词或候选来源；Agent 可用的搜索与页面读取工具 | 「交叉核查这个结论，至少使用两个独立来源并优先引用原始资料」「比较这些论文对该结论的分歧，输出可验证的证据账本」 | 去重后的来源清单、冲突与不确定性说明、逐条 claim-to-source 映射及置信度；结构化报告可用仓库内脚本离线校验 |
 | 换会议 / 改投别家 | 20-ml-paper-writing | 当前稿子会议格式、目标会议、.tex 或项目路径 | 「这篇稿子要从 NeurIPS 改成 ICML，帮我做格式迁移」「把 main.tex 迁到 ICLR 2026 模板里，页数限制 9 页」 | 新会议模板下的稿子（仅迁移正文与图表）+ 页数、Broader Impact / Limitations 等提醒 |
 | 投稿前清单核对 | 20-ml-paper-writing | 无 | 「帮我对一下 NeurIPS 的 paper checklist」「交稿前帮我看一遍 ICML 的要求」 | 按该会议要求的逐项核对（匿名、页数、图表、引用、伦理等），并标出缺失或需修改项 |
 | 写 / 改 LaTeX 表格 | 20-ml-paper-writing | 方法名、指标名、数值（或简单列表/CSV） | 「帮我把下面结果做成论文里的表格：Method A 准确率 85.2，Method B 92.1…」「用 booktabs 风格，加 ↑↓ 标注指标方向」 | 可直接粘贴进 .tex 的 `\begin{table}...\end{table}` 代码（含 \toprule/\midrule/\bottomrule、最佳值加粗、数值右对齐等） |
